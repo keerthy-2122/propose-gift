@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Forever ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at top,#ffb6c1,#ff69b4,#c71585);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+.hidden{display:none}
+
+.container{
+  text-align:center;
+  padding:20px;
+  max-width:420px;
+  width:100%;
+}
+
+h1{
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 10px #fff}
+  to{text-shadow:0 0 25px #ffeb3b}
+}
+
+input{
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  width:100%;
+  font-size:16px;
+  margin-top:15px;
+}
+
+button{
+  padding:14px 22px;
+  margin:12px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.yes{background:#ff4081;color:white}
+.no{background:#333;color:white;position:absolute}
+
+.stage{margin-top:30px}
+
+/* 💖 BOX */
+.box-wrapper{
+  perspective:800px;
+  margin:40px auto;
+}
+
+.box{
+  width:160px;
+  height:140px;
+  background:#ff5fa2;
+  border-radius:15px;
+  position:relative;
+  transform-style:preserve-3d;
+  cursor:pointer;
+}
+
+.box.shake{
+  animation:shake 0.5s infinite;
+}
+
+@keyframes shake{
+  0%{transform:rotateY(0deg)}
+  25%{transform:rotateY(10deg)}
+  50%{transform:rotateY(-10deg)}
+  75%{transform:rotateY(10deg)}
+}
+
+.lid{
+  width:80px;
+  height:140px;
+  background:#ff8acb;
+  position:absolute;
+  top:0;
+  transform-origin:left;
+}
+
+.lid.left{left:0;border-radius:15px 0 0 15px}
+.lid.right{
+  right:0;
+  transform-origin:right;
+  border-radius:0 15px 15px 0
+}
+
+/* 💍 RING */
+.ring-holder{
+  position:absolute;
+  top:-90px;
+  left:50%;
+  transform:translateX(-50%) scale(0);
+  transition:1s ease;
+}
+
+.ring-holder.pop{
+  transform:translateX(-50%) scale(1);
+  animation:bounce 1s ease, spin 6s linear infinite;
+}
+
+@keyframes bounce{
+  0%{top:-40px}
+  50%{top:-110px}
+  100%{top:-90px}
+}
+
+@keyframes spin{
+  from{transform:translateX(-50%) rotateY(0deg) scale(1)}
+  to{transform:translateX(-50%) rotateY(360deg) scale(1)}
+}
+
+.ring{
+  width:70px;
+  height:70px;
+  border:6px solid gold;
+  border-radius:50%;
+  position:relative;
+  background:radial-gradient(circle,#ffd700,#ffb300);
+}
+
+.diamond{
+  width:22px;
+  height:22px;
+  background:#fff;
+  position:absolute;
+  top:-18px;
+  left:50%;
+  transform:translateX(-50%) rotate(45deg);
+}
+
+.engrave{
+  position:absolute;
+  bottom:-22px;
+  width:100%;
+  font-size:12px;
+  text-align:center;
+  color:#fff;
+}
+
+/* 🎬 VIDEO */
+video{
+  width:100%;
+  margin-top:25px;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.6);
+  opacity:0;
+  animation:fadeVideo 1.5s forwards;
+}
+
+@keyframes fadeVideo{
+  to{opacity:1}
+}
+
+/* 💖 HEARTS */
+.heart{
+  position:fixed;
+  color:#ff69b4;
+  font-size:20px;
+  animation:float 3s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh)}
+  to{transform:translateY(-10vh)}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="love.mp3"></audio>
+
+<div class="container">
+
+  <!-- STEP 1 -->
+  <div id="step1">
+    <h1>Enter Our Special Date 💖</h1>
+    <input id="dateInput" placeholder="DD-MM-YYYY">
+    <button class="yes" onclick="checkDate()">Continue</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div id="step2" class="hidden stage">
+    <h1>Will you marry me? 💍</h1>
+    <button class="yes" onclick="yes()">YES 😍</button>
+    <button class="no" id="no">NO 🙈</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div id="step3" class="hidden stage">
+    <h1>Open your surprise 🎁</h1>
+
+    <div class="box-wrapper">
+      <div class="box" onclick="openBox()">
+        <div class="lid left" id="lidL"></div>
+        <div class="lid right" id="lidR"></div>
+
+        <div class="ring-holder" id="ringHolder">
+          <div class="ring">
+            <div class="diamond"></div>
+            <div class="engrave">❤️ HARSHUUU ❤️</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="finalText" class="hidden">Happy Propose Day baby 💖</h2>
+
+    <!-- 🎬 VIDEO -->
+    <video id="proposalVideo" class="hidden" playsinline controls>
+      <source src="memory.mp4" type="video/mp4">
+    </video>
+  </div>
+
+</div>
+
+<script>
+const step1=document.getElementById("step1");
+const step2=document.getElementById("step2");
+const step3=document.getElementById("step3");
+const box=document.querySelector(".box");
+const lidL=document.getElementById("lidL");
+const lidR=document.getElementById("lidR");
+const ringHolder=document.getElementById("ringHolder");
+const finalText=document.getElementById("finalText");
+const music=document.getElementById("music");
+const no=document.getElementById("no");
+
+function hearts(){
+  for(let i=0;i<20;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=2+Math.random()*2+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+  }
+}
+
+function checkDate(){
+  if(document.getElementById("dateInput").value==="06-10-2025"){
+    step1.classList.add("hidden");
+    step2.classList.remove("hidden");
+    hearts();
+  }else alert("That’s not our special date 😉");
+}
+
+no.onmouseover=()=>{
+  no.style.left=Math.random()*80+"vw";
+  no.style.top=Math.random()*80+"vh";
+}
+
+function yes(){
+  step2.classList.add("hidden");
+  step3.classList.remove("hidden");
+  music.play();
+  hearts();
+}
+
+function openBox(){
+  box.classList.add("shake");
+
+  setTimeout(()=>{
+    box.classList.remove("shake");
+    lidL.style.transform="rotateY(-120deg)";
+    lidR.style.transform="rotateY(120deg)";
+    ringHolder.classList.add("pop");
+    finalText.classList.remove("hidden");
+    hearts();
+
+    setTimeout(()=>{
+      const video=document.getElementById("proposalVideo");
+      video.classList.remove("hidden");
+      video.play();
+    },1200);
+
+  },700);
+}
+</script>
+
+</body>
+</html>
